@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071512">
+<title>Эльсин Банк — современный цифровой банк</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#07110f;
+  --bg2:#0b1916;
+  --card:#10211c;
+  --card2:#142923;
+  --green:#39e58c;
+  --green2:#19b96b;
+  --white:#f6fffb;
+  --muted:#91aaa1;
+  --line:rgba(255,255,255,.08);
+  --red:#ff6878;
+  --yellow:#ffd66b;
+  --blue:#5b9cff;
+  --shadow:0 25px 80px rgba(0,0,0,.28);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%,rgba(57,229,140,.12),transparent 30%),
+    radial-gradient(circle at 0% 60%,rgba(30,120,90,.08),transparent 30%),
+    var(--bg);
+  color:var(--white);
+  min-height:100vh;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+  border:0;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header{
+  height:76px;
+  position:fixed;
+  left:0;
+  right:0;
+  top:0;
+  z-index:1000;
+  background:rgba(7,17,15,.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner{
+  max-width:1400px;
+  height:100%;
+  margin:auto;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  font-size:19px;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+
+.logo-icon{
+  width:39px;
+  height:39px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:#06110c;
+  background:linear-gradient(135deg,#62f5a8,#18bd70);
+  box-shadow:0 10px 30px rgba(57,229,140,.2);
+}
+
+.logo span{
+  color:var(--green);
+}
+
+.nav{
+  display:flex;
+  gap:23px;
+}
+
+.nav button{
+  background:none;
+  color:#8da39c;
+  font-size:12px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.nav button:hover,
+.nav button.active{
+  color:#fff;
+}
+
+.header-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.notification{
+  width:41px;
+  height:41px;
+  border-radius:13px;
+  background:#11231e;
+  color:#fff;
+  position:relative;
+}
+
+.notification::after{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  position:absolute;
+  top:9px;
+  right:9px;
+}
+
+.profile-mini{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:#11231e;
+  padding:6px 12px 6px 6px;
+  border-radius:14px;
+}
+
+.avatar{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  color:#06110c;
+  font-size:12px;
+  font-weight:900;
+  background:linear-gradient(135deg,#63f3a8,#21c979);
+}
+
+.profile-mini span{
+  font-size:11px;
+  font-weight:800;
+}
+
+.mobile-menu{
+  display:none;
+}
+
+/* ==============================
+   LAYOUT
+============================== */
+
+main{
+  max-width:1400px;
+  margin:auto;
+  padding:108px 25px 100px;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.section-title{
+  margin-bottom:25px;
+}
+
+.section-title h1{
+  font-size:34px;
+  letter-spacing:-.06em;
+}
+
+.section-title p{
+  color:var(--muted);
+  margin-top:8px;
+  font-size:13px;
+}
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:22px;
+}
+
+.balance-card{
+  min-height:300px;
+  padding:32px;
+  border-radius:29px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 22%),
+    linear-gradient(135deg,#153e2e,#0c241b 55%,#071512);
+  border:1px solid rgba(95,242,171,.16);
+  box-shadow:var(--shadow);
+}
+
+.balance-card::before{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  border:1px solid rgba(57,229,140,.14);
+  right:-140px;
+  bottom:-180px;
+}
+
+.balance-label{
+  color:#9bb7ac;
+  font-size:12px;
+  font-weight:700;
+}
+
+.balance{
+  margin-top:15px;
+  font-size:48px;
+  letter-spacing:-.07em;
+  font-weight:900;
+}
+
+.balance small{
+  color:#8ba99d;
+  font-size:18px;
+  letter-spacing:0;
+}
+
+.balance-actions{
+  display:flex;
+  gap:10px;
+  margin-top:35px;
+}
+
+.btn{
+  padding:13px 18px;
+  border-radius:13px;
+  font-size:11px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.btn-green{
+  color:#06110c;
+  background:var(--green);
+}
+
+.btn-dark{
+  color:#fff;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.09);
+}
+
+.account-number{
+  position:absolute;
+  right:32px;
+  bottom:28px;
+  color:#759087;
+  font-size:10px;
+}
+
+.side-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:25px;
+}
+
+.side-card h3{
+  font-size:15px;
+}
+
+.side-stat{
+  margin-top:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.side-stat strong{
+  font-size:25px;
+}
+
+.side-stat span{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.progress{
+  height:8px;
+  background:#1d312b;
+  border-radius:99px;
+  margin-top:15px;
+  overflow:hidden;
+}
+
+.progress div{
+  height:100%;
+  width:67%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--green2),var(--green));
+}
+
+/* ==============================
+   QUICK ACTIONS
+============================== */
+
+.quick-actions{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:22px;
+}
+
+.quick{
+  padding:21px;
+  border-radius:20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:#fff;
+  text-align:left;
+  transition:.25s;
+}
+
+.quick:hover{
+  transform:translateY(-4px);
+  border-color:rgba(57,229,140,.25);
+}
+
+.quick-icon{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:#19372d;
+  color:var(--green);
+  font-size:18px;
+}
+
+.quick h3{
+  margin-top:18px;
+  font-size:13px;
+}
+
+.quick p{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* ==============================
+   CARDS
+============================== */
+
+.cards-section{
+  margin-top:55px;
+}
+
+.cards-section h2,
+.transactions h2,
+.analytics h2{
+  font-size:22px;
+  letter-spacing:-.04em;
+}
+
+.bank-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:20px;
+}
+
+.bank-card{
+  min-height:190px;
+  padding:24px;
+  border-radius:23px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 20px 45px rgba(0,0,0,.22);
+}
+
+.bank-card.green{
+  background:linear-gradient(135deg,#1f8d5c,#0e4d37);
+}
+
+.bank-card.black{
+  background:linear-gradient(135deg,#303735,#111615);
+}
+
+.bank-card.blue{
+  background:linear-gradient(135deg,#2b69b7,#142e59);
+}
+
+.bank-card::after{
+  content:"";
+  width:200px;
+  height:200px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  position:absolute;
+  right:-90px;
+  bottom:-110px;
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:800;
+}
+
+.chip{
+  width:38px;
+  height:28px;
+  border-radius:7px;
+  background:linear-gradient(135deg,#ddd,#777);
+  margin-top:35px;
+  opacity:.85;
+}
+
+.card-number{
+  margin-top:22px;
+  font-size:14px;
+  letter-spacing:.18em;
+}
+
+.card-bottom{
+  position:absolute;
+  left:24px;
+  right:24px;
+  bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  color:#d4e1dc;
+}
+
+/* ==============================
+   TRANSACTIONS
+============================== */
+
+.lower-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:22px;
+  margin-top:45px;
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:25px;
+}
+
+.transaction{
+  display:grid;
+  grid-template-columns:43px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.transaction:last-child{
+  border-bottom:0;
+}
+
+.transaction-icon{
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:#183128;
+}
+
+.transaction-info strong{
+  font-size:12px;
+}
+
+.transaction-info p{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+
+.amount{
+  font-size:12px;
+  font-weight:800;
+}
+
+.income{
+  color:var(--green);
+}
+
+.expense{
+  color:#fff;
+}
+
+/* ==============================
+   ANALYTICS
+============================== */
+
+.chart{
+  margin-top:25px;
+  height:210px;
+  display:flex;
+  align-items:end;
+  gap:10px;
+}
+
+.bar{
+  flex:1;
+  border-radius:8px 8px 3px 3px;
+  background:linear-gradient(to top,var(--green2),var(--green));
+  min-height:20px;
+  opacity:.85;
+  transition:.3s;
+}
+
+.bar:hover{
+  opacity:1;
+  transform:scaleY(1.04);
+}
+
+.chart-labels{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.chart-labels span{
+  flex:1;
+  text-align:center;
+  color:#718a81;
+  font-size:9px;
+}
+
+/* ==============================
+   OTHER PAGES
+============================== */
+
+.big-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:27px;
+  padding:30px;
+}
+
+.form{
+  max-width:650px;
+}
+
+.field{
+  margin-bottom:17px;
+}
+
+.field label{
+  display:block;
+  margin-bottom:8px;
+  color:#9bb1a9;
+  font-size:10px;
+  font-weight:800;
+}
+
+.field input{
+  width:100%;
+  height:48px;
+  border:1px solid var(--line);
+  background:#0b1815;
+  color:#fff;
+  border-radius:13px;
+  padding:0 15px;
+  outline:none;
+}
+
+.field input:focus{
+  border-color:var(--green);
+}
+
+.transfer-result{
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  border-radius:13px;
+  background:#17372b;
+  color:var(--green);
+  font-size:11px;
+}
+
+.settings-list{
+  display:flex;
+  flex-direction:column;
+}
+
+.setting{
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.setting:last-child{
+  border-bottom:0;
+}
+
+.setting strong{
+  display:block;
+  font-size:12px;
+}
+
+.setting span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.toggle{
+  width:45px;
+  height:25px;
+  border-radius:99px;
+  background:#263a34;
+  padding:3px;
+}
+
+.toggle i{
+  display:block;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:#789188;
+  transition:.25s;
+}
+
+.toggle.on{
+  background:var(--green2);
+}
+
+.toggle.on i{
+  transform:translateX(20px);
+  background:#fff;
+}
+
+/* ==============================
+   LOGIN MODAL
+============================== */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(12px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.modal{
+  width:min(420px,100%);
+  padding:30px;
+  border-radius:25px;
+  background:#10211c;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  right:18px;
+  top:18px;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:#193029;
+  color:#fff;
+}
+
+.modal-logo{
+  width:55px;
+  height:55px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  background:var(--green);
+  color:#06110c;
+  font-size:24px;
+  font-weight:900;
+}
+
+.modal h2{
+  margin-top:20px;
+  font-size:25px;
+}
+
+.modal p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:8px;
+}
+
+.login-method{
+  width:100%;
+  margin-top:15px;
+  height:48px;
+  border-radius:13px;
+  background:#f5f7f6;
+  color:#111;
+  font-size:11px;
+  font-weight:800;
+}
+
+.login-method.vk{
+  background:#2787f5;
+  color:#fff;
+}
+
+.demo-note{
+  margin-top:18px;
+  padding:12px;
+  border-radius:12px;
+  background:#0b1815;
+  color:#738b82;
+  font-size:9px;
+  line-height:1.5;
+}
+
+/* ==============================
+   TOAST
+============================== */
+
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:25px;
+  z-index:4000;
+  background:#effff7;
+  color:#07110f;
+  padding:14px 18px;
+  border-radius:13px;
+  font-size:11px;
+  font-weight:800;
+  transform:translateY(120px);
+  transition:.3s;
+  box-shadow:var(--shadow);
+}
+
+.toast.show{
+  transform:translateY(0);
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+.mobile-bottom{
+  display:none;
+}
+
+@media(max-width:1050px){
+
+  .nav{
+    display:none;
+  }
+
+  .dashboard-grid,
+  .lower-grid{
+    grid-template-columns:1fr;
+  }
+
+  .quick-actions{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .bank-cards{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:700px){
+
+  .header{
+    height:68px;
+  }
+
+  .header-inner{
+    padding:0 15px;
+  }
+
+  .header-right{
+    display:none;
+  }
+
+  .logo{
+    font-size:17px;
+  }
+
+  main{
+    padding:90px 15px 95px;
+  }
+
+  .balance-card{
+    padding:24px;
+    min-height:280px;
+  }
+
+  .balance{
+    font-size:39px;
+  }
+
+  .quick-actions{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .bank-cards{
+    grid-template-columns:1fr;
+  }
+
+  .section-title h1{
+    font-size:28px;
+  }
+
+  .lower-grid{
+    margin-top:35px;
+  }
+
+  .mobile-bottom{
+    position:fixed;
+    display:flex;
+    left:0;
+    right:0;
+    bottom:0;
+    height:67px;
+    z-index:2000;
+    background:rgba(7,17,15,.95);
+    backdrop-filter:blur(20px);
+    border-top:1px solid var(--line);
+    justify-content:space-around;
+  }
+
+  .mobile-bottom button{
+    flex:1;
+    background:none;
+    color:#6f8980;
+    font-size:9px;
+    font-weight:700;
+  }
+
+  .mobile-bottom button.active{
+    color:var(--green);
+  }
+
+  .chart{
+    height:160px;
+  }
+}
+
+@media(max-width:430px){
+
+  .quick{
+    padding:16px;
+  }
+
+  .quick-icon{
+    width:37px;
+    height:37px;
+  }
+
+  .balance-actions{
+    flex-wrap:wrap;
+  }
+
+  .account-number{
+    left:24px;
+    right:auto;
+  }
+
+  .transaction{
+    grid-template-columns:40px 1fr auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <div class="header-inner">
+
+    <a href="#" class="logo" onclick="openPage('home');return false;">
+      <div class="logo-icon">₽</div>
+      Эльсин <span>Банк</span>
+    </a>
+
+    <nav class="nav">
+      <button data-page="home" class="active">Главная</button>
+      <button data-page="cards">Мои карты</button>
+      <button data-page="transfer">Переводы</button>
+      <button data-page="transactions">История</button>
+      <button data-page="analytics">Аналитика</button>
+    </nav>
+
+    <div class="header-right">
+
+      <button class="notification" onclick="showToast('Уведомлений пока нет')">
+        ♧
+      </button>
+
+      <button class="profile-mini" onclick="openPage('profile')">
+        <div class="avatar">М</div>
+        <span>Мой профиль</span>
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+
+<section class="page active" id="page-home">
+
+  <div class="section-title">
+    <h1>Добрый вечер, Михаил 👋</h1>
+    <p>Ваши финансы под контролем.</p>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="balance-card">
+
+      <div class="balance-label">
+        ОБЩИЙ БАЛАНС
+      </div>
+
+      <div class="balance">
+        <span id="balance">248 590</span>
+        <small>₽</small>
+      </div>
+
+      <div class="balance-actions">
+
+        <button class="btn btn-green" onclick="openPage('transfer')">
+          ↑ Перевести
+        </button>
+
+        <button class="btn btn-dark" onclick="showToast('Функция пополнения открыта')">
+          + Пополнить
+        </button>
+
+      </div>
+
+      <div class="account-number">
+        Счёт •••• 4829
+      </div>
+
+    </div>
+
+    <div class="side-card">
+
+      <h3>Финансовая цель</h3>
+
+      <div class="side-stat">
+        <div>
+          <span>Накопить на автомобиль</span>
+          <strong>67%</strong>
+        </div>
+        <div style="font-size:25px">🚗</div>
+      </div>
+
+      <div class="progress">
+        <div></div>
+      </div>
+
+      <p style="margin-top:13px;color:var(--muted);font-size:10px;">
+        670 000 ₽ из 1 000 000 ₽
+      </p>
+
+      <button
+        class="btn btn-dark"
+        style="margin-top:25px;width:100%;"
+        onclick="showToast('Цель успешно открыта')"
+      >
+        Открыть цель
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="quick-actions">
+
+    <button class="quick" onclick="openPage('transfer')">
+      <div class="quick-icon">↑</div>
+      <h3>Перевести</h3>
+      <p>Другому человеку</p>
+    </button>
+
+    <button class="quick" onclick="showToast('Пополнение карты')">
+      <div class="quick-icon">＋</div>
+      <h3>Пополнить</h3>
+      <p>С карты или счёта</p>
+    </button>
+
+    <button class="quick" onclick="showToast('Платежи открыты')">
+      <div class="quick-icon">▣</div>
+      <h3>Оплатить</h3>
+      <p>Связь, интернет и другое</p>
+    </button>
+
+    <button class="quick" onclick="openPage('analytics')">
+      <div class="quick-icon">◒</div>
+      <h3>Аналитика</h3>
+      <p>Контроль расходов</p>
+    </button>
+
+  </div>
+
+  <div class="cards-section">
+
+    <h2>Мои карты</h2>
+
+    <div class="bank-cards">
+
+      <div class="bank-card green">
+
+        <div class="card-top">
+          <span>ЭЛЬСИН БАНК</span>
+          <span>VISA</span>
+        </div>
+
+        <div class="chip"></div>
+
+        <div class="card-number">
+          5487 •••• •••• 2914
+        </div>
+
+        <div class="card-bottom">
+          <span>MIKHAIL</span>
+          <span>12/29</span>
+        </div>
+
+      </div>
+
+      <div class="bank-card black">
+
+        <div class="card-top">
+          <span>ЭЛЬСИН БАНК</span>
+          <span>MC</span>
+        </div>
+
+        <div class="chip"></div>
+
+        <div class="card-number">
+          4216 •••• •••• 7632
+        </div>
+
+        <div class="card-bottom">
+          <span>MIKHAIL</span>
+          <span>08/30</span>
+        </div>
+
+      </div>
+
+      <div class="bank-card blue">
+
+        <div class="card-top">
+          <span>ЭЛЬСИН БАНК</span>
+          <span>VIRTUAL</span>
+        </div>
+
+        <div class="chip"></div>
+
+        <div class="card-number">
+          6092 •••• •••• 1158
+        </div>
+
+        <div class="card-bottom">
+          <span>ONLINE CARD</span>
+          <span>01/31</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="lower-grid">
+
+    <div class="panel transactions">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>Последние операции</h2>
+        <button
+          class="btn btn-dark"
+          onclick="openPage('transactions')"
+        >
+          Все операции
+        </button>
+      </div>
+
+      <div id="transactionList"></div>
+
+    </div>
+
+    <div class="panel analytics">
+
+      <h2>Расходы за неделю</h2>
+
+      <div class="chart">
+        <div class="bar" style="height:38%"></div>
+        <div class="bar" style="height:64%"></div>
+        <div class="bar" style="height:45%"></div>
+        <div class="bar" style="height:82%"></div>
+        <div class="bar" style="height:53%"></div>
+        <div class="bar" style="height:94%"></div>
+        <div class="bar" style="height:67%"></div>
+      </div>
+
+      <div class="chart-labels">
+        <span>Пн</span>
+        <span>Вт</span>
+        <span>Ср</span>
+        <span>Чт</span>
+        <span>Пт</span>
+        <span>Сб</span>
+        <span>Вс</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= CARDS ================= -->
+
+<section class="page" id="page-cards">
+
+  <div class="section-title">
+    <h1>Мои карты</h1>
+    <p>Управление вашими банковскими картами.</p>
+  </div>
+
+  <div class="bank-cards">
+
+    <div class="bank-card green">
+      <div class="card-top">
+        <span>ЭЛЬСИН БАНК</span>
+        <span>VISA</span>
+      </div>
+      <div class="chip"></div>
+      <div class="card-number">5487 •••• •••• 2914</div>
+      <div class="card-bottom">
+        <span>MIKHAIL</span>
+        <span>12/29</span>
+      </div>
+    </div>
+
+    <div class="bank-card black">
+      <div class="card-top">
+        <span>ЭЛЬСИН БАНК</span>
+        <span>MC</span>
+      </div>
+      <div class="chip"></div>
+      <div class="card-number">4216 •••• •••• 7632</div>
+      <div class="card-bottom">
+        <span>MIKHAIL</span>
+        <span>08/30</span>
+      </div>
+    </div>
+
+    <div class="bank-card blue">
+      <div class="card-top">
+        <span>ЭЛЬСИН БАНК</span>
+        <span>VIRTUAL</span>
+      </div>
+      <div class="chip"></div>
+      <div class="card-number">6092 •••• •••• 1158</div>
+      <div class="card-bottom">
+        <span>ONLINE CARD</span>
+        <span>01/31</span>
+      </div>
+    </div>
+
+  </div>
+
+  <button
+    class="btn btn-green"
+    style="margin-top:25px;"
+    onclick="showToast('Новая карта создана в демонстрационном режиме')"
+  >
+    + Выпустить карту
+  </button>
+
+</section>
+
+<!-- ================= TRANSFER ================= -->
+
+<section class="page" id="page-transfer">
+
+  <div class="section-title">
+    <h1>Перевод</h1>
+    <p>Отправьте деньги получателю.</p>
+  </div>
+
+  <div class="big-panel form">
+
+    <div class="field">
+      <label>ПОЛУЧАТЕЛЬ</label>
+      <input id="recipient" placeholder="Имя или номер телефона">
+    </div>
+
+    <div class="field">
+      <label>СУММА</label>
+      <input id="transferAmount" type="number" placeholder="0">
+    </div>
+
+    <div class="field">
+      <label>КОММЕНТАРИЙ</label>
+      <input id="comment" placeholder="Например: подарок">
+    </div>
+
+    <button
+      class="btn btn-green"
+      style="width:100%;"
+      onclick="makeTransfer()"
+    >
+      ПРОДОЛЖИТЬ
+    </button>
+
+    <div class="transfer-result" id="transferResult"></div>
+
+  </div>
+
+</section>
+
+<!-- ================= TRANSACTIONS ================= -->
+
+<section class="page" id="page-transactions">
+
+  <div class="section-title">
+    <h1>История операций</h1>
+    <p>Все операции по вашему счёту.</p>
+  </div>
+
+  <div class="big-panel">
+
+    <div id="allTransactions"></div>
+
+  </div>
+
+</section>
+
+<!-- ================= ANALYTICS ================= -->
+
+<section class="page" id="page-analytics">
+
+  <div class="section-title">
+    <h1>Аналитика</h1>
+    <p>Понимайте, куда уходят ваши деньги.</p>
+  </div>
+
+  <div class="lower-grid">
+
+    <div class="big-panel">
+
+      <h2 style="font-size:20px;">Расходы по категориям</h2>
+
+      <div style="margin-top:25px;display:flex;flex-direction:column;gap:17px;">
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;">
+            <span>🍔 Еда</span>
+            <b>32 500 ₽</b>
+          </div>
+          <div class="progress"><div style="width:72%"></div></div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;">
+            <span>🚗 Транспорт</span>
+            <b>18 200 ₽</b>
+          </div>
+          <div class="progress"><div style="width:48%"></div></div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;">
+            <span>🎮 Развлечения</span>
+            <b>12 800 ₽</b>
+          </div>
+          <div class="progress"><div style="width:34%"></div></div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;">
+            <span>🛍 Покупки</span>
+            <b>27 900 ₽</b>
+          </div>
+          <div class="progress"><div style="width:61%"></div></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="big-panel">
+
+      <h2 style="font-size:20px;">Итог месяца</h2>
+
+      <div style="margin-top:30px;">
+        <span style="font-size:10px;color:var(--muted);">
+          ДОХОДЫ
+        </span>
+
+        <strong style="display:block;margin-top:5px;font-size:28px;color:var(--green);">
+          +185 000 ₽
+        </strong>
+      </div>
+
+      <div style="margin-top:25px;">
+        <span style="font-size:10px;color:var(--muted);">
+          РАСХОДЫ
+        </span>
+
+        <strong style="display:block;margin-top:5px;font-size:28px;">
+          −91 400 ₽
+        </strong>
+      </div>
+
+      <div style="margin-top:25px;padding:15px;border-radius:15px;background:#17372b;color:var(--green);font-size:11px;">
+        ✓ Вы потратили на 12% меньше, чем в прошлом месяце.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= PROFILE ================= -->
+
+<section class="page" id="page-profile">
+
+  <div class="section-title">
+    <h1>Профиль</h1>
+    <p>Настройки вашего аккаунта.</p>
+  </div>
+
+  <div class="big-panel">
+
+    <div style="display:flex;align-items:center;gap:18px;">
+
+      <div class="avatar" style="width:70px;height:70px;font-size:22px;">
+        М
+      </div>
+
+      <div>
+        <h2 style="font-size:20px;">Михаил</h2>
+        <p style="color:var(--muted);font-size:11px;margin-top:5px;">
+          Клиент Эльсин Банка
+        </p>
+      </div>
+
+    </div>
+
+    <div class="settings-list" style="margin-top:25px;">
+
+      <div class="setting">
+        <div>
+          <strong>Уведомления</strong>
+          <span>Получать уведомления об операциях</span>
+        </div>
+        <button class="toggle on" onclick="toggleSetting(this)">
+          <i></i>
+        </button>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Биометрическая защита</strong>
+          <span>Использовать Face ID / Touch ID</span>
+        </div>
+        <button class="toggle on" onclick="toggleSetting(this)">
+          <i></i>
+        </button>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Тёмная тема</strong>
+          <span>Используется тема Эльсин Банка</span>
+        </div>
+        <button class="toggle on" onclick="toggleSetting(this)">
+          <i></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- ================= MOBILE NAV ================= -->
+
+<nav class="mobile-bottom">
+
+  <button data-page="home" class="active">
+    🏠<br>Главная
+  </button>
+
+  <button data-page="cards">
+    💳<br>Карты
+  </button>
+
+  <button data-page="transfer">
+    ↑<br>Перевод
+  </button>
+
+  <button data-page="transactions">
+    ☷<br>История
+  </button>
+
+  <button data-page="profile">
+    ●<br>Профиль
+  </button>
+
+</nav>
+
+<!-- ================= LOGIN ================= -->
+
+<div class="overlay" id="loginModal">
+
+  <div class="modal">
+
+    <button class="close" onclick="closeLogin()">×</button>
+
+    <div class="modal-logo">₽</div>
+
+    <h2>Войти в Эльсин</h2>
+
+    <p>
+      Авторизуйтесь, чтобы открыть личный кабинет.
+    </p>
+
+    <button
+      class="login-method"
+      onclick="demoLogin('Google')"
+    >
+      Продолжить с Google
+    </button>
+
+    <button
+      class="login-method vk"
+      onclick="demoLogin('VK')"
+    >
+      Продолжить с VK
+    </button>
+
+    <div class="demo-note">
+      Это демонстрационный интерфейс вымышленного банка.
+      Реальные банковские счета, платежи и переводы здесь
+      не выполняются.
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ==============================
+   DATA
+============================== */
+
+const transactions = [
+  {
+    icon:"🛒",
+    name:"Супермаркет",
+    date:"Сегодня, 16:42",
+    amount:"− 4 280 ₽",
+    type:"expense"
+  },
+  {
+    icon:"💼",
+    name:"Зарплата",
+    date:"Сегодня, 09:12",
+    amount:"+ 185 000 ₽",
+    type:"income"
+  },
+  {
+    icon:"🚕",
+    name:"Такси",
+    date:"Вчера, 22:18",
+    amount:"− 860 ₽",
+    type:"expense"
+  },
+  {
+    icon:"🎮",
+    name:"Game Store",
+    date:"Вчера, 18:31",
+    amount:"− 2 490 ₽",
+    type:"expense"
+  },
+  {
+    icon:"🏠",
+    name:"Коммунальные услуги",
+    date:"12 августа",
+    amount:"− 7 200 ₽",
+    type:"expense"
+  }
+];
+
+let balance = 248590;
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+function openPage(page){
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  const target=document.getElementById("page-"+page);
+
+  if(target){
+    target.classList.add("active");
+  }
+
+  document.querySelectorAll("[data-page]").forEach(btn=>{
+    btn.classList.toggle(
+      "active",
+      btn.dataset.page===page
+    );
+  });
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    openPage(btn.dataset.page);
+  });
+});
+
+/* ==============================
+   TRANSACTIONS
+============================== */
+
+function renderTransactions(){
+
+  const home=document.getElementById("transactionList");
+  const all=document.getElementById("allTransactions");
+
+  home.innerHTML="";
+  all.innerHTML="";
+
+  transactions.forEach(transaction=>{
+
+    const html=`
+      <div class="transaction">
+
+        <div class="transaction-icon">
+          ${transaction.icon}
+        </div>
+
+        <div class="transaction-info">
+          <strong>${transaction.name}</strong>
+          <p>${transaction.date}</p>
+        </div>
+
+        <div class="amount ${transaction.type}">
+          ${transaction.amount}
+        </div>
+
+      </div>
+    `;
+
+    home.insertAdjacentHTML("beforeend",html);
+    all.insertAdjacentHTML("beforeend",html);
+  });
+}
+
+/* ==============================
+   TRANSFER
+============================== */
+
+function makeTransfer(){
+
+  const recipient=
+    document.getElementById("recipient").value.trim();
+
+  const amount=
+    Number(document.getElementById("transferAmount").value);
+
+  const comment=
+    document.getElementById("comment").value.trim();
+
+  const result=
+    document.getElementById("transferResult");
+
+  if(!recipient){
+    showToast("Введите получателя.");
+    return;
+  }
+
+  if(!amount || amount<=0){
+    showToast("Введите корректную сумму.");
+    return;
+  }
+
+  if(amount>balance){
+    showToast("Недостаточно средств.");
+    return;
+  }
+
+  /*
+    В настоящем банковском приложении здесь
+    должен находиться серверный API и подтверждение
+    операции. В этой демо-версии баланс меняется
+    только внутри страницы.
+  */
+
+  balance-=amount;
+
+  document.getElementById("balance").textContent=
+    formatMoney(balance);
+
+  transactions.unshift({
+    icon:"↑",
+    name:"Перевод: "+recipient,
+    date:"Только что",
+    amount:"− "+formatMoney(amount)+" ₽",
+    type:"expense"
+  });
+
+  renderTransactions();
+
+  result.style.display="block";
+
+  result.innerHTML=
+    "✓ Демо-перевод на "+
+    escapeHTML(recipient)+
+    " создан на сумму "+
+    formatMoney(amount)+
+    " ₽.";
+
+  document.getElementById("recipient").value="";
+  document.getElementById("transferAmount").value="";
+  document.getElementById("comment").value="";
+
+  showToast("Перевод создан в демо-режиме");
+}
+
+/* ==============================
+   LOGIN
+============================== */
+
+function openLogin(){
+  document.getElementById("loginModal")
+    .classList.add("show");
+}
+
+function closeLogin(){
+  document.getElementById("loginModal")
+    .classList.remove("show");
+}
+
+function demoLogin(provider){
+
+  closeLogin();
+
+  showToast(
+    "Демо-вход через "+provider+" выполнен."
+  );
+}
+
+/* ==============================
+   SETTINGS
+============================== */
+
+function toggleSetting(button){
+  button.classList.toggle("on");
+}
+
+/* ==============================
+   TOAST
+============================== */
+
+let toastTimeout;
+
+function showToast(message){
+
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout=setTimeout(()=>{
+    toast.classList.remove("show");
+  },3000);
+}
+
+/* ==============================
+   HELPERS
+============================== */
+
+function formatMoney(value){
+
+  return Math.round(value)
+    .toLocaleString("ru-RU")
+    .replace(/\u00A0/g," ");
+}
+
+function escapeHTML(value){
+
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* ==============================
+   INITIALIZE
+============================== */
+
+renderTransactions();
+
+</script>
+
+</body>
+</html>
